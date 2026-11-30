@@ -17,17 +17,10 @@ text colour like they do in the app.
 
 Console text is set in [Commit Mono](https://commitmono.com/) 1.143, which
 only the website uses, so it lives here in `fonts/` with its licence (SIL
-OFL 1.1). To preview locally, stage the site the
-same way:
+OFL 1.1).
 
-```sh
-mkdir -p _site/fonts _site/icons
-cp -r website/. _site/
-cp logo.svg _site/
-cp lib/icons/assets/*.svg _site/icons/
-cp apps/desktop/assets/fonts/NunitoSans-{Medium,Bold,SemiExpandedBlack}.ttf _site/fonts/
-python -m http.server -d _site
-```
+To preview locally, run `just website-serve` (staged into `_site/` the same
+way, served on port 8000). It serves a copy, so rerun it after editing.
 
 The screenshots are the app's `website` and `website-light` review
 snapshots, which show the containerdesk mock's desktop as the remote frame.

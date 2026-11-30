@@ -10,10 +10,12 @@ on:
       - logo.svg
       - apps/desktop/assets/fonts/**
       - lib/icons/assets/**
+      - justfile
       - .github/workflows/website.yml
   pull_request:
     paths:
       - website/**
+      - justfile
       - .github/workflows/website.yml
   workflow_dispatch:
 
@@ -30,18 +32,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: extractions/setup-just@v4
+
       - name: Stage site
-        run: |
-          mkdir -p _site/fonts _site/icons
-          cp -r website/. _site/
-          rm -f _site/README.md
-          cp logo.svg _site/
-          cp lib/icons/assets/*.svg _site/icons/
-          cp apps/desktop/assets/fonts/NunitoSans-Medium.ttf \
-             apps/desktop/assets/fonts/NunitoSans-Bold.ttf \
-             apps/desktop/assets/fonts/NunitoSans-SemiExpandedBlack.ttf \
-             apps/desktop/assets/fonts/OFL.txt \
-             _site/fonts/
+        run: just website-build
 
       - uses: actions/upload-pages-artifact@v5
         with:
