@@ -17,17 +17,20 @@ text colour like they do in the app.
 
 Console text is set in [Commit Mono](https://commitmono.com/) 1.143, which
 only the website uses, so it lives here in `fonts/` with its licence (SIL
-OFL 1.1). To preview locally, stage the site the
-same way:
+OFL 1.1).
 
-```sh
-mkdir -p _site/fonts _site/icons
-cp -r website/. _site/
-cp logo.svg _site/
-cp lib/icons/assets/*.svg _site/icons/
-cp apps/desktop/assets/fonts/NunitoSans-{Medium,Bold,SemiExpandedBlack}.ttf _site/fonts/
-python -m http.server -d _site
-```
+The Apple logo and Tux in Get it are from [Simple Icons](https://simpleicons.org/)
+16.39.0 (CC0), and live in `icons/`. Simple Icons has no Microsoft logos, so
+the Windows tile uses the app's own `key_windows.svg`. The logos are the
+brands' trademarks, shown only to say which platform each download is for.
+
+The Get it section's `{{release-…}}` placeholders are filled from the newest
+release, pre-releases included, by `scripts/website-release.py`. It asks
+GitHub through `gh`, and the workflow reruns whenever a release is published.
+
+To preview locally, run `just website-serve` (staged into `_site/` the same
+way, served on port 8000; needs `gh` signed in). It serves a copy, so rerun it
+after editing.
 
 The screenshots are the app's `website` and `website-light` review
 snapshots, which show the containerdesk mock's desktop as the remote frame.
