@@ -1,4 +1,5 @@
-# Stage the website into _site, with the logo, icons and fonts it shares with the app
+# Stage the website into _site, with the logo, icons and fonts it shares with the
+# app, and the newest release's downloads (needs `gh`)
 website-build:
     rm -rf _site
     mkdir -p _site/fonts _site/icons
@@ -11,7 +12,8 @@ website-build:
        apps/desktop/assets/fonts/NunitoSans-SemiExpandedBlack.ttf \
        apps/desktop/assets/fonts/OFL.txt \
        _site/fonts/
+    python3 scripts/website-release.py _site/index.html
 
 # Stage the website and serve it on localhost
 website-serve port="8000": website-build
-    python3 -m http.server {{port}} --bind 127.0.0.1 --directory _site
+    python3 -m http.server {{ port }} --bind 127.0.0.1 --directory _site

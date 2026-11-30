@@ -107,25 +107,26 @@
         <div class="group-body">
           <h2 id="get-it-title">Get it</h2>
           <p>
-            Download the latest release from GitHub. Each release lists the
-            files below, and <code>SHA256SUMS</code> to check them against.
+            The newest release is ServerRemote {{release-version}}{{release-note}}.
+            Pick the file for your system, and check it against
+            <a href="{{release-sums-url}}"><code>SHA256SUMS</code></a>.
           </p>
           <ul class="tiles">
             <li class="tile">
               <span class="icon" style="--icon: url(icons/carbon_download.svg)"></span>
-              <span class="tile-text"><strong>macOS</strong><span><code>…-macos-universal.dmg</code>, for Apple silicon and Intel Macs on macOS 11 or later. Open it and drag ServerRemote to Applications.</span></span>
+              <span class="tile-text"><strong>macOS</strong><span>For Apple silicon and Intel Macs on macOS 11 or later. Open the disk image and drag ServerRemote to Applications.</span><span class="files">{{release-files-macos}}</span></span>
             </li>
             <li class="tile">
               <span class="icon" style="--icon: url(icons/carbon_download.svg)"></span>
-              <span class="tile-text"><strong>Windows</strong><span><code>…-windows-x64-setup.exe</code>, or <code>…-windows-arm64-setup.exe</code> on ARM. Installs for your user without admin rights. A <code>.zip</code> of each runs without installing. The installer isn't signed yet, so SmartScreen asks before running it.</span></span>
+              <span class="tile-text"><strong>Windows</strong><span>The installer sets ServerRemote up for your user without admin rights; the <code>.zip</code> runs without installing. The installer isn't signed yet, so SmartScreen asks before running it.</span><span class="files">{{release-files-windows}}</span></span>
             </li>
             <li class="tile">
               <span class="icon" style="--icon: url(icons/carbon_download.svg)"></span>
-              <span class="tile-text"><strong>Linux</strong><span><code>…-linux-x64.AppImage</code>, or <code>…-linux-arm64.AppImage</code> on ARM. Make it executable and run it. Needs glibc 2.35 or later (Debian 12, Ubuntu 22.04, Fedora 36 or newer).</span></span>
+              <span class="tile-text"><strong>Linux</strong><span>Make the AppImage executable and run it. Needs glibc 2.35 or later (Debian 12, Ubuntu 22.04, Fedora 36 or newer).</span><span class="files">{{release-files-linux}}</span></span>
             </li>
           </ul>
           <p class="buttons">
-            <a class="control primary" href="https://github.com/itisrazza/ServerRemote/releases/latest"><span class="icon" style="--icon: url(icons/carbon_download.svg)"></span>Latest release</a>
+            <a class="control primary" href="{{release-url}}"><span class="icon" style="--icon: url(icons/carbon_download.svg)"></span>Latest release</a>
             <a class="control" href="https://github.com/itisrazza/ServerRemote"><span class="icon" style="--icon: url(icons/carbon_logo--github.svg)"></span>Source</a>
             <a class="control" href="https://github.com/itisrazza/ServerRemote/blob/main/docs/architecture/roadmap.md"><span class="icon" style="--icon: url(icons/carbon_launch.svg)"></span>Roadmap</a>
           </p>

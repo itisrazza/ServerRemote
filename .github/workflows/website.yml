@@ -1,7 +1,8 @@
 name: Website
 
 # Publishes website/ to GitHub Pages. The logo, fonts and icons are staged from
-# where the app keeps them, so the site never drifts from the app.
+# where the app keeps them, so the site never drifts from the app, and the
+# downloads are filled in from the newest release.
 on:
   push:
     branches: [main]
@@ -11,12 +12,16 @@ on:
       - apps/desktop/assets/fonts/**
       - lib/icons/assets/**
       - justfile
+      - scripts/website-release.py
       - .github/workflows/website.yml
   pull_request:
     paths:
       - website/**
       - justfile
+      - scripts/website-release.py
       - .github/workflows/website.yml
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +32,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A release event runs on its tag, whose website/ may be behind main's and
+  # which the Pages environment won't deploy from, so rebuild main instead.
+  rebuild-main:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Run this workflow on main
+        run: gh workflow run website.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   build:
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -36,6 +55,8 @@ jobs:
 
       - name: Stage site
         run: just website-build
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -47,7 +47,7 @@ Server setup and known limitations for each protocol are in the
 
 ## Install
 
-Download the [latest release](https://github.com/itisrazza/ServerRemote/releases/latest):
+Download the [latest release](https://github.com/itisrazza/ServerRemote/releases):
 a disk image for macOS (universal), an installer or portable zip for
 Windows, and an AppImage or tarball for Linux, each for x64 and ARM64. The
 [website](https://serverremote.razza.io/#get-it) says which file to pick.

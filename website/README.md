@@ -19,8 +19,13 @@ Console text is set in [Commit Mono](https://commitmono.com/) 1.143, which
 only the website uses, so it lives here in `fonts/` with its licence (SIL
 OFL 1.1).
 
+The Get it section's `{{release-…}}` placeholders are filled from the newest
+release, pre-releases included, by `scripts/website-release.py`. It asks
+GitHub through `gh`, and the workflow reruns whenever a release is published.
+
 To preview locally, run `just website-serve` (staged into `_site/` the same
-way, served on port 8000). It serves a copy, so rerun it after editing.
+way, served on port 8000; needs `gh` signed in). It serves a copy, so rerun it
+after editing.
 
 The screenshots are the app's `website` and `website-light` review
 snapshots, which show the containerdesk mock's desktop as the remote frame.
