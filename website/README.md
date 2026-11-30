@@ -19,10 +19,10 @@ Console text is set in [Commit Mono](https://commitmono.com/) 1.143, which
 only the website uses, so it lives here in `fonts/` with its licence (SIL
 OFL 1.1).
 
-The platform logos in Get it are [Phosphor](https://phosphoricons.com/)'s
-regular `apple-logo`, `windows-logo` and `linux-logo` from
-[`phosphor-icons/core`](https://github.com/phosphor-icons/core) v2.0.8. They
-live in `icons/` with their licence (MIT), and are staged alongside the app's.
+The Apple logo and Tux in Get it are from [Simple Icons](https://simpleicons.org/)
+16.39.0 (CC0), and live in `icons/`. Simple Icons has no Microsoft logos, so
+the Windows tile uses the app's own `key_windows.svg`. The logos are the
+brands' trademarks, shown only to say which platform each download is for.
 
 The Get it section's `{{release-…}}` placeholders are filled from the newest
 release, pre-releases included, by `scripts/website-release.py`. It asks
