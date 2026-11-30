@@ -19,6 +19,11 @@ Console text is set in [Commit Mono](https://commitmono.com/) 1.143, which
 only the website uses, so it lives here in `fonts/` with its licence (SIL
 OFL 1.1).
 
+The platform logos in Get it are [Phosphor](https://phosphoricons.com/)'s
+regular `apple-logo`, `windows-logo` and `linux-logo` from
+[`phosphor-icons/core`](https://github.com/phosphor-icons/core) v2.0.8. They
+live in `icons/` with their licence (MIT), and are staged alongside the app's.
+
 The Get it section's `{{release-…}}` placeholders are filled from the newest
 release, pre-releases included, by `scripts/website-release.py`. It asks
 GitHub through `gh`, and the workflow reruns whenever a release is published.

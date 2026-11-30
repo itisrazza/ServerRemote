@@ -7,7 +7,8 @@
 
 Asks GitHub (through the `gh` CLI) for the newest published release,
 pre-releases included, and replaces the `{{release-…}}` placeholders in the
-staged page with its version, links and files, grouped by platform.
+staged page with its version, links and files, labelled and grouped by
+platform.
 
 Usage: scripts/website-release.py <staged index.html> [owner/repo]
 """
@@ -22,6 +23,26 @@ from pathlib import Path
 DEFAULT_REPO = "itisrazza/ServerRemote"
 PLATFORMS = ("macos", "windows", "linux")
 CHECKSUMS = "SHA256SUMS"
+
+
+@dataclass(frozen=True)
+class Download:
+    platform: str
+    label: str
+
+
+# Keyed by the file name after `server-remote-<version>-`, in the order shown.
+DOWNLOADS = {
+    "macos-universal.dmg": Download("macos", "Universal (Intel + Apple silicon)"),
+    "windows-x64-setup.exe": Download("windows", "Intel/AMD"),
+    "windows-arm64-setup.exe": Download("windows", "ARM64"),
+    "windows-x64.zip": Download("windows", "Intel/AMD Portable"),
+    "windows-arm64.zip": Download("windows", "ARM64 Portable"),
+    "linux-x64.AppImage": Download("linux", "AppImage (x86_64)"),
+    "linux-arm64.AppImage": Download("linux", "AppImage (ARM64)"),
+    "linux-x64.tar.gz": Download("linux", ".tar.gz (x86_64)"),
+    "linux-arm64.tar.gz": Download("linux", ".tar.gz (ARM64)"),
+}
 
 
 @dataclass(frozen=True)
@@ -65,23 +86,26 @@ def fetch_release(repo: str) -> Release:
     )
 
 
-def platform_of(release: Release, asset: Asset) -> str:
-    platform = next(
-        (p for p in PLATFORMS if asset.name.startswith(f"server-remote-{release.version}-{p}-")),
-        None,
-    )
-    if platform is None:
-        sys.exit(f"don't know which platform {asset.name} in {release.url} is for")
-    return platform
+def downloads(release: Release) -> list[tuple[Download, Asset]]:
+    prefix = f"server-remote-{release.version}-"
+    by_key = {
+        asset.name.removeprefix(prefix): asset
+        for asset in release.assets
+        if asset.name != CHECKSUMS
+    }
+    unknown = sorted(name for name in by_key if name not in DOWNLOADS)
+    if unknown:
+        sys.exit(f"no label for {', '.join(unknown)} in {release.url}; add it to DOWNLOADS")
+    return [(download, by_key[key]) for key, download in DOWNLOADS.items() if key in by_key]
 
 
 def file_links(release: Release, platform: str) -> str:
-    prefix = f"server-remote-{release.version}-{platform}-"
     links = [
-        f'<a href="{html.escape(asset.url)}" title="{html.escape(asset.name)}">'
-        f"<code>{html.escape(asset.name.removeprefix(prefix))}</code></a>"
-        for asset in sorted(release.assets, key=lambda asset: "-arm64" in asset.name)
-        if asset.name != CHECKSUMS and platform_of(release, asset) == platform
+        f'<a class="control" href="{html.escape(asset.url)}" title="{html.escape(asset.name)}">'
+        '<span class="icon" style="--icon: url(icons/carbon_download.svg)"></span>'
+        f"{html.escape(download.label)}</a>"
+        for download, asset in downloads(release)
+        if download.platform == platform
     ]
     if not links:
         sys.exit(f"{release.url} has no files for {platform}")
