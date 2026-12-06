@@ -107,15 +107,36 @@
         <div class="group-body">
           <h2 id="get-it-title">Get it</h2>
           <p>
-            There is no stable release yet. Development builds for Windows,
-            macOS and Linux are produced for every change to
-            <code>main</code> and can be downloaded from the latest Build run
-            (a GitHub account is required).
+            The newest release is ServerRemote {{release-version}}{{release-note}}.
+            Pick the file for your system, and check it against
+            <a href="{{release-sums-url}}"><code>SHA256SUMS</code></a>.
           </p>
-          <p class="buttons">
-            <a class="control primary" href="https://github.com/itisrazza/ServerRemote/actions/workflows/build.yml?query=branch%3Amain"><span class="icon" style="--icon: url(icons/carbon_download.svg)"></span>Latest builds</a>
-            <a class="control" href="https://github.com/itisrazza/ServerRemote"><span class="icon" style="--icon: url(icons/carbon_logo--github.svg)"></span>Source</a>
-            <a class="control" href="https://github.com/itisrazza/ServerRemote/blob/main/docs/architecture/roadmap.md"><span class="icon" style="--icon: url(icons/carbon_launch.svg)"></span>Roadmap</a>
+          <ul class="tiles">
+            <li class="tile">
+              <span class="icon" style="--icon: url(icons/simpleicons_apple.svg)"></span>
+              <span class="tile-text"><strong>macOS</strong><span>For Apple silicon and Intel Macs on macOS 11 or later. Open the disk image and drag ServerRemote to Applications.</span><span class="files">{{release-files-macos}}</span></span>
+            </li>
+            <li class="tile">
+              <span class="icon" style="--icon: url(icons/key_windows.svg)"></span>
+              <span class="tile-text"><strong>Windows</strong><span>The installer sets ServerRemote up for your user without admin rights; the portable version runs without installing. The installer isn't signed yet, so SmartScreen asks before running it.</span><span class="files">{{release-files-windows}}</span></span>
+            </li>
+            <li class="tile">
+              <span class="icon" style="--icon: url(icons/simpleicons_linux.svg)"></span>
+              <span class="tile-text"><strong>Linux</strong><span>Make the AppImage executable and run it. Needs glibc 2.35 or later (Debian 12, Ubuntu 22.04, Fedora 36 or newer).</span><span class="files">{{release-files-linux}}</span></span>
+            </li>
+            <li class="tile">
+              <span class="icon" style="--icon: url(icons/carbon_logo--github.svg)"></span>
+              <span class="tile-text"><strong>GitHub</strong><span>The release notes, the source code and what's planned next.</span><span class="files">
+                <a class="control primary" href="{{release-url}}"><span class="icon" style="--icon: url(icons/carbon_download.svg)"></span>Latest release</a>
+                <a class="control" href="https://github.com/itisrazza/ServerRemote"><span class="icon" style="--icon: url(icons/carbon_logo--github.svg)"></span>Source</a>
+                <a class="control" href="https://github.com/itisrazza/ServerRemote/blob/main/docs/architecture/roadmap.md"><span class="icon" style="--icon: url(icons/carbon_launch.svg)"></span>Roadmap</a>
+              </span></span>
+            </li>
+          </ul>
+          <p>
+            Development builds of every change to <code>main</code> are on the
+            <a href="https://github.com/itisrazza/ServerRemote/actions/workflows/build.yml?query=branch%3Amain">Build</a>
+            workflow's runs (a GitHub account is required).
           </p>
           <p>To build from source, install Rust 1.85 or newer and run:</p>
           <pre><code>git clone https://github.com/itisrazza/ServerRemote

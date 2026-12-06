@@ -113,7 +113,8 @@ git push origin v0.2.0
    generated notes.
 
 The binaries are the candidate's, not a rebuild: what was tested ships.
-Review the draft and publish it.
+Review the draft and publish it. Publishing reruns the website workflow,
+which lists the new release's downloads.
 
 Patch releases (`0.2.1`) come from the same branch: merge or cherry-pick fixes, bump
 the version (and the metainfo release entry) on the branch, validate the new
